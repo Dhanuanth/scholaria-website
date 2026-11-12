@@ -3,8 +3,15 @@ import { client } from '@/sanity/lib/client'
 import { ALL_PROGRAMMES_QUERY } from '@/sanity/queries/programmes'
 import ProgrammeCard from '@/components/ProgrammeCard'
 
+export const dynamic = 'force-static'
+
+async function getProgrammes() {
+  'use cache'
+  return client.fetch(ALL_PROGRAMMES_QUERY)
+}
+
 export default async function Home() {
-  const programmes = await client.fetch(ALL_PROGRAMMES_QUERY)
+  const programmes = await getProgrammes()
 
   return (
     <>
