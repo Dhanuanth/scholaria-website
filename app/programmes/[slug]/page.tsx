@@ -4,10 +4,7 @@ import PhotoCarousel from '@/components/PhotoCarousel'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-export const dynamic = 'force-static'
-
 export async function generateStaticParams() {
-  'use cache'
   const programmes = await client.fetch(ALL_PROGRAMMES_QUERY)
   return programmes.map((p: { slug: { current: string } }) => ({ slug: p.slug.current }))
 }
@@ -18,14 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: programme ? `${programme.title} | Scholaria Eduzone` : 'Programme' }
 }
 
-async function getProgramme(slug: string) {
-  'use cache'
-  return client.fetch(PROGRAMME_BY_SLUG_QUERY, { slug })
-}
-
 export default async function ProgrammePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const programme = await getProgramme(slug)
+  const programme = await client.fetch(PROGRAMME_BY_SLUG_QUERY, { slug })
 
   if (!programme) notFound()
 

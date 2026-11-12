@@ -2,19 +2,12 @@ import { client } from '@/sanity/lib/client'
 import { ALL_PROGRAMMES_QUERY } from '@/sanity/queries/programmes'
 import ProgrammeCard from '@/components/ProgrammeCard'
 
-export const dynamic = 'force-static'
-
 export const metadata = {
   title: 'Programmes | Scholaria Eduzone',
 }
 
-async function getProgrammes() {
-  'use cache'
-  return client.fetch(ALL_PROGRAMMES_QUERY)
-}
-
 export default async function ProgrammesPage() {
-  const programmes = await getProgrammes()
+  const programmes = await client.fetch(ALL_PROGRAMMES_QUERY)
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
